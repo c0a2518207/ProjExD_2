@@ -69,7 +69,7 @@ def main():
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾の衝突判定
             print("ゲームオーバー")
             gameover(screen)
-            return  # ゲームおーばの意味でmain関数から出る
+            return  # ゲームオーバーの意味でmain関数から出る
         
         
         key_lst = pg.key.get_pressed()

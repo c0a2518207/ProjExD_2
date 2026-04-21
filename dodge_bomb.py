@@ -14,6 +14,21 @@ DELTA = {
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 
+def gameover(screen: pg.Surface) -> None:
+    """
+    gameoverを読み込む関数
+    引数：スクリーン
+    """
+    bb_img = pg.Surface((1100,650))
+    pg.draw.rect(bb_img, (0, 0, 0), pg.Rect(0, 0, WIDTH, HEIGHT))
+    bb_img.set_alpha(100)
+    fonto_lose = pg.font.Font(None, 80)
+    txt_lose = fonto_lose.render("Game Over", True, (255, 255 , 255))
+    rct = txt_lose.get_rect()
+    rct.center = WIDTH/2,HEIGHT/2
+    bb_img.blit(txt_lose, rct)
+    screen.blit(txt_lose, [300, 300])
+
 def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     """
     引数で与えられたRectが画面内か画面外かを判定する関数
@@ -50,11 +65,12 @@ def main():
         for event in pg.event.get():
             if event.type == pg.QUIT: 
                 return
-            
+        screen.blit(bg_img, [0, 0])     
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾の衝突判定
             print("ゲームオーバー")
+            gameover(screen)
             return  # ゲームおーばの意味でmain関数から出る
-        screen.blit(bg_img, [0, 0]) 
+        
         
         key_lst = pg.key.get_pressed()
         sum_mv = [0, 0]  # 横と縦 
